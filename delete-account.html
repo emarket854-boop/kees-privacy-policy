@@ -1,257 +1,684 @@
-<!DOCTYPE html>
+from pathlib import Path
 
+html = r"""<!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>حذف الحساب والبيانات - تطبيق Kees</title>
+  <meta name="description" content="طريقة حذف الحساب والبيانات في تطبيق كيس KeeS" />
+  <meta name="theme-color" content="#f36f21" />
+  <title>حذف الحساب والبيانات - كيس KeeS</title>
+
   <style>
-    body {
-      margin: 0;
-      font-family: Arial, Tahoma, sans-serif;
-      line-height: 1.9;
-      color: #1f2f1f;
-      background: #f8f6ec;
+    :root {
+      --kees-orange: #f36f21;
+      --kees-orange-dark: #d95a0f;
+      --kees-black: #121212;
+      --kees-brown: #3a2d27;
+      --kees-cream: #fff8f2;
+      --kees-soft: #fff1e7;
+      --kees-white: #ffffff;
+      --kees-border: #f1d6c4;
+      --kees-muted: #6e625c;
+      --warning-bg: #fff8df;
+      --warning-border: #ead28b;
+      --danger-bg: #fff3ef;
+      --danger-border: #f0b49e;
+      --shadow: 0 16px 45px rgba(47, 31, 23, 0.10);
     }
 
-```
-.container {
-  max-width: 920px;
-  margin: 0 auto;
-  padding: 32px 18px 60px;
-}
+    * {
+      box-sizing: border-box;
+    }
 
-.card {
-  background: #fffdf5;
-  border: 1px solid #e5ddc7;
-  border-radius: 22px;
-  padding: 28px;
-  box-shadow: 0 10px 30px rgba(42, 78, 30, 0.08);
-}
+    html {
+      scroll-behavior: smooth;
+    }
 
-h1 {
-  color: #2f6f1f;
-  margin-top: 0;
-  text-align: center;
-  font-size: 32px;
-}
+    body {
+      margin: 0;
+      font-family: Tahoma, Arial, sans-serif;
+      line-height: 1.95;
+      color: var(--kees-brown);
+      background:
+        radial-gradient(circle at top right, rgba(243, 111, 33, 0.12), transparent 30%),
+        linear-gradient(180deg, #fffaf6 0%, #f8f4f1 100%);
+    }
 
-h2 {
-  color: #2f6f1f;
-  margin-top: 34px;
-  font-size: 23px;
-  border-bottom: 1px solid #e8e1cf;
-  padding-bottom: 8px;
-}
+    a {
+      color: var(--kees-orange-dark);
+      text-decoration: none;
+      font-weight: 700;
+    }
 
-p, li {
-  font-size: 16px;
-  color: #344033;
-}
+    a:hover,
+    a:focus {
+      text-decoration: underline;
+    }
 
-ul {
-  padding-right: 22px;
-}
+    .page-shell {
+      width: min(100% - 28px, 980px);
+      margin: 0 auto;
+      padding: 28px 0 64px;
+    }
 
-.box {
-  background: #eef6e8;
-  border: 1px solid #cfe5bf;
-  padding: 16px 18px;
-  border-radius: 16px;
-  margin: 18px 0;
-  color: #2c4e25;
-}
+    .hero {
+      position: relative;
+      overflow: hidden;
+      color: var(--kees-white);
+      background: linear-gradient(135deg, var(--kees-black) 0%, #2a211d 100%);
+      border-radius: 28px;
+      padding: 34px 26px;
+      box-shadow: var(--shadow);
+      margin-bottom: 18px;
+    }
 
-.warning {
-  background: #fff7df;
-  border: 1px solid #ead593;
-  padding: 16px 18px;
-  border-radius: 16px;
-  margin: 18px 0;
-  color: #4d421c;
-}
+    .hero::before {
+      content: "";
+      position: absolute;
+      width: 220px;
+      height: 220px;
+      border-radius: 50%;
+      background: rgba(243, 111, 33, 0.24);
+      top: -110px;
+      left: -70px;
+    }
 
-.ltr {
-  direction: ltr;
-  unicode-bidi: embed;
-  display: inline-block;
-}
+    .brand {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      margin-bottom: 10px;
+    }
 
-a {
-  color: #2f7d20;
-  text-decoration: none;
-  font-weight: bold;
-}
+    .brand-mark {
+      width: 62px;
+      height: 62px;
+      border-radius: 20px;
+      display: grid;
+      place-items: center;
+      background: var(--kees-orange);
+      color: var(--kees-black);
+      font-size: 27px;
+      font-weight: 900;
+      box-shadow: 0 10px 24px rgba(243, 111, 33, 0.28);
+    }
 
-a:hover {
-  text-decoration: underline;
-}
+    .brand-text {
+      font-size: 31px;
+      font-weight: 900;
+    }
 
-.footer {
-  margin-top: 35px;
-  text-align: center;
-  color: #687064;
-  font-size: 14px;
-}
-```
+    .hero h1 {
+      position: relative;
+      z-index: 1;
+      margin: 8px 0 6px;
+      text-align: center;
+      font-size: clamp(28px, 5vw, 40px);
+      line-height: 1.4;
+    }
 
+    .hero p {
+      position: relative;
+      z-index: 1;
+      max-width: 760px;
+      margin: 0 auto;
+      color: #f6e9e0;
+      text-align: center;
+      font-size: 16px;
+    }
+
+    .quick-nav {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin: 18px 0;
+    }
+
+    .quick-nav a {
+      background: var(--kees-white);
+      color: var(--kees-brown);
+      border: 1px solid var(--kees-border);
+      border-radius: 999px;
+      padding: 9px 15px;
+      box-shadow: 0 5px 18px rgba(54, 36, 27, 0.06);
+    }
+
+    .quick-nav a:hover {
+      background: var(--kees-soft);
+      text-decoration: none;
+    }
+
+    .card {
+      background: rgba(255, 255, 255, 0.96);
+      border: 1px solid var(--kees-border);
+      border-radius: 26px;
+      padding: 30px;
+      box-shadow: var(--shadow);
+    }
+
+    .updated {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      background: var(--kees-soft);
+      border: 1px solid var(--kees-border);
+      border-radius: 16px;
+      padding: 12px 16px;
+      margin-bottom: 22px;
+      font-weight: 700;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      background: var(--kees-orange);
+      color: var(--kees-black);
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-weight: 900;
+    }
+
+    h2 {
+      scroll-margin-top: 20px;
+      color: var(--kees-black);
+      margin: 36px 0 14px;
+      font-size: 24px;
+      line-height: 1.55;
+      padding-bottom: 10px;
+      border-bottom: 2px solid var(--kees-soft);
+    }
+
+    h2::before {
+      content: "";
+      display: inline-block;
+      width: 8px;
+      height: 24px;
+      border-radius: 20px;
+      background: var(--kees-orange);
+      vertical-align: -5px;
+      margin-left: 10px;
+    }
+
+    p,
+    li {
+      font-size: 16px;
+      color: #443a35;
+    }
+
+    ul,
+    ol {
+      padding-right: 24px;
+    }
+
+    li {
+      margin-bottom: 7px;
+    }
+
+    .box {
+      background: var(--kees-soft);
+      border: 1px solid var(--kees-border);
+      border-right: 5px solid var(--kees-orange);
+      padding: 15px 18px;
+      border-radius: 16px;
+      margin: 18px 0;
+    }
+
+    .steps {
+      counter-reset: step;
+      list-style: none;
+      padding: 0;
+      margin: 18px 0;
+    }
+
+    .steps li {
+      counter-increment: step;
+      position: relative;
+      background: var(--kees-cream);
+      border: 1px solid var(--kees-border);
+      border-radius: 16px;
+      padding: 15px 58px 15px 16px;
+      margin-bottom: 10px;
+    }
+
+    .steps li::before {
+      content: counter(step);
+      position: absolute;
+      right: 14px;
+      top: 13px;
+      width: 31px;
+      height: 31px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      background: var(--kees-orange);
+      color: var(--kees-black);
+      font-weight: 900;
+    }
+
+    .warning {
+      background: var(--warning-bg);
+      border: 1px solid var(--warning-border);
+      border-right: 5px solid #c99a19;
+      padding: 16px 18px;
+      border-radius: 16px;
+      margin: 18px 0;
+      color: #4d421c;
+    }
+
+    .important {
+      background: var(--danger-bg);
+      border: 1px solid var(--danger-border);
+      border-right: 5px solid #d6532c;
+      padding: 16px 18px;
+      border-radius: 16px;
+      margin: 18px 0;
+    }
+
+    .data-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 16px;
+    }
+
+    .data-card {
+      background: var(--kees-cream);
+      border: 1px solid var(--kees-border);
+      border-radius: 16px;
+      padding: 16px;
+    }
+
+    .data-card h3 {
+      margin: 0 0 8px;
+      color: var(--kees-orange-dark);
+      font-size: 18px;
+    }
+
+    .data-card ul {
+      margin-bottom: 0;
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 16px;
+    }
+
+    .contact-item {
+      background: var(--kees-cream);
+      border: 1px solid var(--kees-border);
+      border-radius: 15px;
+      padding: 14px;
+    }
+
+    .contact-label {
+      display: block;
+      color: var(--kees-muted);
+      font-size: 13px;
+      margin-bottom: 4px;
+    }
+
+    .ltr {
+      direction: ltr;
+      unicode-bidi: embed;
+      display: inline-block;
+    }
+
+    .footer {
+      text-align: center;
+      color: var(--kees-muted);
+      font-size: 14px;
+      margin-top: 28px;
+      padding-top: 20px;
+      border-top: 1px solid var(--kees-border);
+    }
+
+    @media (max-width: 700px) {
+      .page-shell {
+        width: min(100% - 18px, 980px);
+        padding-top: 12px;
+      }
+
+      .hero {
+        border-radius: 22px;
+        padding: 28px 18px;
+      }
+
+      .brand-mark {
+        width: 54px;
+        height: 54px;
+        border-radius: 17px;
+      }
+
+      .brand-text {
+        font-size: 27px;
+      }
+
+      .card {
+        border-radius: 21px;
+        padding: 21px 17px;
+      }
+
+      h2 {
+        font-size: 21px;
+      }
+
+      .data-grid,
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media print {
+      body {
+        background: #ffffff;
+      }
+
+      .page-shell {
+        width: 100%;
+        padding: 0;
+      }
+
+      .hero,
+      .card {
+        box-shadow: none;
+      }
+
+      .quick-nav {
+        display: none;
+      }
+    }
   </style>
 </head>
+
 <body>
-  <main class="container">
+  <main class="page-shell">
+    <header class="hero">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">K</div>
+        <div class="brand-text">كيس <span class="ltr">KeeS</span></div>
+      </div>
+
+      <h1>حذف الحساب والبيانات</h1>
+
+      <p>
+        توضح هذه الصفحة طريقة تقديم طلب حذف الحساب، والمهلة الممنوحة لإلغائه،
+        والبيانات التي يتم حذفها أو التي قد يلزم الاحتفاظ بها.
+      </p>
+    </header>
+
+    <nav class="quick-nav" aria-label="روابط سريعة">
+      <a href="#inside-app">الحذف من التطبيق</a>
+      <a href="#waiting-period">مهلة الحذف</a>
+      <a href="#email-request">الحذف عبر البريد</a>
+      <a href="#deleted-data">البيانات المحذوفة</a>
+      <a href="#retained-data">البيانات المحتفظ بها</a>
+      <a href="#contact">التواصل</a>
+    </nav>
+
     <section class="card">
-      <h1>حذف الحساب والبيانات - تطبيق Kees</h1>
+      <div class="updated">
+        <span>آخر تحديث: 14 يوليو 2026</span>
+        <span class="badge">طلب حذف واضح وآمن</span>
+      </div>
 
-```
-  <p class="box">
-    آخر تحديث: 15 يونيو 2026
-  </p>
+      <p>
+        يمكن لمستخدم تطبيق كيس طلب حذف حسابه والبيانات الشخصية المرتبطة به من داخل
+        التطبيق، أو عبر التواصل مع إدارة كيس إذا تعذر عليه الدخول إلى الحساب. نتخذ
+        خطوات للتحقق من ملكية الحساب قبل تنفيذ الحذف، لحمايته من الطلبات غير المصرح بها.
+      </p>
 
-  <p>
-    توضح هذه الصفحة طريقة طلب حذف الحساب والبيانات المرتبطة به في تطبيق Kees.
-    يمكن للمستخدم طلب حذف حسابه من داخل التطبيق أو عبر التواصل معنا في حال عدم القدرة على الدخول إلى الحساب.
-  </p>
+      <div class="important">
+        حذف الحساب نهائي، وقد يؤدي إلى فقدان الوصول إلى الطلبات الحالية والمفضلة والإعدادات
+        والمزايا المرتبطة بالحساب. يرجى التأكد من عدم وجود طلب نشط أو مستحقات أو نزاع مفتوح
+        قبل طلب الحذف.
+      </div>
 
-  <h2>1. حذف الحساب من داخل التطبيق</h2>
-  <p>
-    إذا كان بإمكانك تسجيل الدخول إلى حسابك، يمكنك طلب حذف الحساب مباشرة من داخل التطبيق من خلال:
-  </p>
+      <h2 id="inside-app">1. حذف الحساب من داخل التطبيق</h2>
 
-  <p class="box">
-    حسابي ← إعدادات الحساب ← حذف الحساب
-  </p>
+      <p>إذا كان بإمكانك تسجيل الدخول، يمكنك تقديم الطلب من خلال الخطوات التالية:</p>
 
-  <p>
-    بعد إرسال طلب حذف الحساب من داخل التطبيق، يتم وضع الحساب في حالة حذف معلّق، ويظهر للمستخدم عند تسجيل الدخول
-    مربع يوضح حالة طلب الحذف والمدة المتبقية قبل الحذف النهائي.
-  </p>
+      <ol class="steps">
+        <li>افتح تطبيق كيس وسجل الدخول إلى حسابك.</li>
+        <li>انتقل إلى صفحة <strong>حسابي</strong>.</li>
+        <li>افتح <strong>إعدادات الحساب</strong>.</li>
+        <li>اختر <strong>حذف الحساب</strong>.</li>
+        <li>اقرأ التنبيه ثم أكد إرسال طلب الحذف.</li>
+      </ol>
 
-  <h2>2. مهلة حذف الحساب</h2>
-  <p>
-    بعد تقديم طلب حذف الحساب، تبدأ مهلة انتظار مدتها 14 يومًا قبل تنفيذ الحذف النهائي.
-    خلال هذه الفترة يستطيع المستخدم تسجيل الدخول للاطلاع على حالة الطلب والمدة المتبقية.
-  </p>
+      <div class="box">حسابي ← إعدادات الحساب ← حذف الحساب</div>
 
-  <div class="warning">
-    <p>
-      بعد مرور 3 أيام من تقديم الطلب، قد تبدأ إجراءات تجهيز الحساب للحذف أو تقييد بعض العمليات المرتبطة به.
-      يتم الحذف النهائي بعد انتهاء مهلة 14 يومًا، ما لم يقم المستخدم بإلغاء طلب الحذف قبل ذلك.
-    </p>
-  </div>
+      <p>
+        بعد إرسال الطلب، يوضع الحساب في حالة حذف معلّق. وعند تسجيل الدخول خلال هذه
+        الفترة، تظهر حالة الطلب والمدة المتبقية قبل تنفيذ الحذف النهائي.
+      </p>
 
-  <h2>3. إلغاء طلب حذف الحساب</h2>
-  <p>
-    يمكن للمستخدم إلغاء طلب حذف الحساب قبل انتهاء مهلة الحذف النهائي.
-    عند تسجيل الدخول إلى الحساب خلال فترة الحذف المعلّق، يظهر مربع يحتوي على:
-  </p>
+      <h2 id="waiting-period">2. مهلة حذف الحساب</h2>
 
-  <ul>
-    <li>حالة طلب حذف الحساب.</li>
-    <li>المدة المتبقية قبل الحذف النهائي.</li>
-    <li>زر لتسجيل الخروج.</li>
-    <li>زر لإلغاء طلب حذف الحساب.</li>
-  </ul>
+      <p>
+        تبدأ مهلة انتظار مدتها <strong>14 يومًا</strong> من تاريخ تقديم الطلب، قبل تنفيذ
+        الحذف النهائي. وخلال هذه المهلة يمكن للمستخدم تسجيل الدخول ومراجعة حالة الطلب
+        وإلغاء الحذف إذا غيّر رأيه.
+      </p>
 
-  <p>
-    تسجيل الدخول وحده لا يلغي طلب الحذف تلقائيًا. يجب الضغط على زر إلغاء طلب حذف الحساب إذا كان المستخدم يرغب بالاحتفاظ بحسابه.
-  </p>
+      <div class="warning">
+        بعد مرور 3 أيام من تقديم الطلب، قد تبدأ إجراءات تجهيز الحساب للحذف أو تقييد بعض
+        العمليات المرتبطة به. يتم الحذف النهائي بعد انتهاء مهلة 14 يومًا ما لم يتم إلغاء
+        الطلب قبل ذلك.
+      </div>
 
-  <h2>4. طلب حذف الحساب عبر البريد الإلكتروني</h2>
-  <p>
-    إذا لم تتمكن من الدخول إلى التطبيق، يمكنك إرسال طلب حذف الحساب عبر البريد الإلكتروني التالي:
-  </p>
+      <h2>3. إلغاء طلب حذف الحساب</h2>
 
-  <p class="box">
-    <a href="mailto:emarket854@gmail.com" class="ltr">emarket854@gmail.com</a>
-  </p>
+      <p>
+        يمكن إلغاء طلب الحذف قبل انتهاء المهلة. تسجيل الدخول وحده لا يلغي الطلب تلقائيًا؛
+        يجب الضغط على زر <strong>إلغاء طلب حذف الحساب</strong> الظاهر داخل صفحة حالة الحذف.
+      </p>
 
-  <p>
-    يرجى كتابة عنوان الرسالة بالشكل التالي:
-  </p>
+      <p>خلال فترة الحذف المعلّق، قد تعرض الصفحة:</p>
+      <ul>
+        <li>حالة طلب حذف الحساب.</li>
+        <li>تاريخ تقديم الطلب.</li>
+        <li>المدة المتبقية قبل الحذف النهائي.</li>
+        <li>زر إلغاء طلب الحذف.</li>
+        <li>زر تسجيل الخروج.</li>
+      </ul>
 
-  <p class="box">
-    طلب حذف حساب تطبيق Kees
-  </p>
+      <h2 id="email-request">4. طلب حذف الحساب عبر البريد الإلكتروني</h2>
 
-  <p>
-    ويرجى تضمين رقم الهاتف أو البريد الإلكتروني المستخدم في الحساب، حتى نتمكن من التحقق من ملكية الحساب قبل تنفيذ الطلب.
-    قد نطلب معلومات إضافية للتحقق من الهوية وحماية الحساب من الحذف غير المصرح به.
-  </p>
+      <p>
+        إذا لم تتمكن من تسجيل الدخول، أرسل طلبًا إلى:
+      </p>
 
-  <h2>5. البيانات التي يتم حذفها</h2>
-  <p>
-    عند تنفيذ الحذف النهائي، نقوم بحذف أو إخفاء البيانات الشخصية المرتبطة بالحساب قدر الإمكان، وقد يشمل ذلك:
-  </p>
+      <div class="box">
+        <a href="mailto:emarket854@gmail.com" class="ltr">emarket854@gmail.com</a>
+      </div>
 
-  <ul>
-    <li>ملف الحساب الأساسي.</li>
-    <li>الاسم ورقم الهاتف والبريد الإلكتروني إن وجد.</li>
-    <li>رموز الإشعارات المرتبطة بالحساب.</li>
-    <li>المفضلة، السلة، وبعض الإعدادات الشخصية المرتبطة بالمستخدم.</li>
-    <li>تخصيصات الصلاحيات المرتبطة بالمستخدم إن وجدت.</li>
-    <li>بيانات السائق أو المتجر الشخصية المرتبطة بالحساب عند انطباق ذلك.</li>
-    <li>الصور أو الملفات الشخصية التي يمكن حذفها دون التأثير على سجلات تشغيلية أو قانونية ضرورية.</li>
-  </ul>
+      <p>اكتب عنوان الرسالة بالشكل التالي:</p>
 
-  <h2>6. البيانات التي قد يتم الاحتفاظ بها</h2>
-  <p>
-    قد نحتفظ ببعض البيانات لفترة ضرورية إذا كانت مطلوبة لأغراض تشغيلية أو قانونية أو محاسبية أو لمنع الاحتيال أو حل النزاعات.
-    قد يشمل ذلك:
-  </p>
+      <div class="box">طلب حذف حساب تطبيق كيس</div>
 
-  <ul>
-    <li>سجلات الطلبات والمعاملات.</li>
-    <li>السجلات المالية الخاصة بالمتاجر أو السائقين أو التطبيق.</li>
-    <li>سجلات الدعم أو الشكاوى عند الحاجة.</li>
-    <li>سجلات إدارية ضرورية لحماية النظام ومنع إساءة الاستخدام.</li>
-  </ul>
+      <p>يرجى تضمين:</p>
+      <ul>
+        <li>رقم الهاتف أو البريد الإلكتروني المستخدم في الحساب.</li>
+        <li>اسم صاحب الحساب.</li>
+        <li>سبب تعذر الدخول إلى الحساب، إن وجد.</li>
+        <li>أي معلومات أخرى تساعد في التحقق من ملكية الحساب.</li>
+      </ul>
 
-  <p>
-    عند الاحتفاظ بهذه البيانات، نحاول تقليل البيانات الشخصية المباشرة قدر الإمكان أو إخفاءها عندما يكون ذلك مناسبًا.
-  </p>
+      <p>
+        قد نطلب معلومات إضافية للتحقق من الهوية قبل تنفيذ الطلب. ولا يُطلب من المستخدم
+        إرسال كلمة المرور أو رمز التحقق أو أي معلومات سرية لا تلزم لإثبات الملكية.
+      </p>
 
-  <h2>7. حذف بيانات محددة بدون حذف الحساب</h2>
-  <p>
-    يمكن للمستخدم طلب حذف بيانات محددة مرتبطة بحسابه دون حذف الحساب كاملًا، وذلك عبر التواصل معنا على البريد الإلكتروني:
-    <a href="mailto:emarket854@gmail.com" class="ltr">emarket854@gmail.com</a>
-  </p>
+      <h2 id="deleted-data">5. البيانات التي يتم حذفها أو إخفاؤها</h2>
 
-  <p>
-    يرجى توضيح البيانات المطلوب حذفها، مثل صورة معينة أو معلومة شخصية محددة، وسنراجع الطلب وفقًا لطبيعة البيانات ومتطلبات تشغيل الخدمة.
-  </p>
+      <p>
+        عند تنفيذ الحذف النهائي، نقوم بحذف أو إخفاء البيانات الشخصية المرتبطة بالحساب
+        قدر الإمكان، وقد يشمل ذلك:
+      </p>
 
-  <h2>8. مدة معالجة الطلبات عبر البريد</h2>
-  <p>
-    سنعمل على مراجعة طلبات حذف الحساب أو البيانات خلال مدة معقولة بعد التحقق من ملكية الحساب.
-    قد تختلف مدة المعالجة حسب نوع البيانات وطبيعة الطلب والمتطلبات التشغيلية أو القانونية.
-  </p>
+      <div class="data-grid">
+        <div class="data-card">
+          <h3>بيانات الحساب</h3>
+          <ul>
+            <li>ملف الحساب الأساسي.</li>
+            <li>الاسم ورقم الهاتف والبريد الإلكتروني.</li>
+            <li>صورة الحساب، إن وجدت.</li>
+            <li>رموز إشعارات الأجهزة المرتبطة بالحساب.</li>
+          </ul>
+        </div>
 
-  <h2>9. سياسة الخصوصية</h2>
-  <p>
-    لمزيد من التفاصيل حول البيانات التي يجمعها تطبيق Kees وكيفية استخدامها وحمايتها، يمكنك مراجعة سياسة الخصوصية من الرابط التالي:
-  </p>
+        <div class="data-card">
+          <h3>بيانات الاستخدام</h3>
+          <ul>
+            <li>المفضلة والسلة وبعض التفضيلات الشخصية.</li>
+            <li>إعدادات الإشعارات والحساب.</li>
+            <li>تخصيصات الصلاحيات المرتبطة بالمستخدم.</li>
+            <li>بعض بيانات الموقع الشخصية غير المطلوبة للاحتفاظ.</li>
+          </ul>
+        </div>
 
-  <p class="box">
-    <a href="https://keesapp.github.io/kees-privacy-policy/" target="_blank" rel="noopener">
-      سياسة الخصوصية لتطبيق Kees
-    </a>
-  </p>
+        <div class="data-card">
+          <h3>الحسابات المهنية</h3>
+          <ul>
+            <li>بيانات السائق الشخصية عند انطباق ذلك.</li>
+            <li>بيانات مدير أو عامل التوصيل الشخصية.</li>
+            <li>بيانات مدير المتجر المرتبطة بالحساب.</li>
+          </ul>
+        </div>
 
-  <h2>10. التواصل معنا</h2>
-  <p>
-    لأي استفسار بخصوص حذف الحساب أو البيانات، يمكن التواصل معنا عبر:
-  </p>
+        <div class="data-card">
+          <h3>الصور والملفات</h3>
+          <ul>
+            <li>الصور الشخصية القابلة للحذف.</li>
+            <li>الملفات التي لا ترتبط بسجل قانوني أو مالي.</li>
+            <li>المحتوى الذي لا يلزم لاستمرار تشغيل متجر أو معالجة نزاع قائم.</li>
+          </ul>
+        </div>
+      </div>
 
-  <p class="box">
-    <a href="mailto:emarket854@gmail.com" class="ltr">emarket854@gmail.com</a>
-  </p>
+      <h2 id="retained-data">6. البيانات التي قد يتم الاحتفاظ بها</h2>
 
-  <p class="footer">
-    © 2026 Kees. جميع الحقوق محفوظة.
-  </p>
-</section>
-```
+      <p>
+        قد نحتفظ ببعض البيانات للمدة الضرورية إذا كان الاحتفاظ بها مطلوبًا لأغراض قانونية
+        أو مالية أو تشغيلية أو أمنية، أو لحل نزاع ومنع الاحتيال، ومنها:
+      </p>
 
+      <ul>
+        <li>سجلات الطلبات والمعاملات وحالات التسليم.</li>
+        <li>سجلات العمولات والمستحقات والمدفوعات والتسويات.</li>
+        <li>سجلات الدعم الفني والشكاوى والنزاعات عند الحاجة.</li>
+        <li>سجلات إدارية وأمنية ضرورية لمنع إساءة الاستخدام.</li>
+        <li>البيانات التي يجب الاحتفاظ بها تنفيذًا لالتزام قانوني أو محاسبي.</li>
+      </ul>
+
+      <p>
+        عند الاحتفاظ بهذه السجلات، نسعى إلى تقليل البيانات الشخصية المباشرة أو إخفاء
+        هويتها قدر الإمكان، مع المحافظة على سلامة السجل الضروري.
+      </p>
+
+      <h2>7. الحسابات المرتبطة بمتجر أو توصيل</h2>
+
+      <p>
+        إذا كان الحساب مرتبطًا بمتجر أو سائق أو عامل أو مدير توصيل، فقد يتطلب الحذف
+        معالجة الالتزامات المفتوحة أولًا، مثل الطلبات النشطة أو المستحقات أو السجلات
+        المالية أو نقل إدارة المتجر إلى حساب آخر مخول.
+      </p>
+
+      <div class="warning">
+        حذف الحساب الشخصي لا يعني بالضرورة حذف المتجر أو المنتجات أو السجلات المالية
+        المرتبطة به إذا كانت هذه البيانات ضرورية لاستمرار الخدمة أو لحماية حقوق الأطراف.
+      </div>
+
+      <h2>8. حذف بيانات محددة دون حذف الحساب</h2>
+
+      <p>
+        يمكن طلب حذف أو تصحيح بيانات محددة دون حذف الحساب بالكامل عبر التواصل معنا على:
+        <a href="mailto:emarket854@gmail.com" class="ltr">emarket854@gmail.com</a>
+      </p>
+
+      <p>
+        يرجى تحديد البيانات المطلوب حذفها أو تصحيحها. سنراجع الطلب وفق طبيعة البيانات
+        وارتباطها بتشغيل الخدمة والالتزامات القانونية والمالية.
+      </p>
+
+      <h2>9. مدة معالجة الطلبات المرسلة عبر البريد</h2>
+
+      <p>
+        نعمل على مراجعة الطلب خلال مدة معقولة بعد التحقق من ملكية الحساب. وقد تختلف
+        مدة المعالجة بحسب نوع الحساب والبيانات والطلبات النشطة والمستحقات أو المتطلبات
+        القانونية المرتبطة به.
+      </p>
+
+      <h2>10. الحالات التي قد تؤخر تنفيذ الحذف</h2>
+
+      <p>قد يتأخر التنفيذ عند وجود:</p>
+      <ul>
+        <li>طلب توصيل نشط أو لم يتم إغلاقه نهائيًا.</li>
+        <li>مبالغ مالية أو مستحقات أو تسويات غير مكتملة.</li>
+        <li>شكوى أو نزاع أو تحقيق أمني قائم.</li>
+        <li>حاجة إلى التحقق من ملكية الحساب.</li>
+        <li>التزام قانوني أو محاسبي يفرض الاحتفاظ ببعض السجلات.</li>
+      </ul>
+
+      <h2>11. سياسة الخصوصية</h2>
+
+      <p>
+        لمزيد من التفاصيل حول البيانات التي يجمعها تطبيق كيس وكيفية استخدامها ومشاركتها
+        وحمايتها، راجع سياسة الخصوصية:
+      </p>
+
+      <div class="box">
+        <a
+          href="https://keesapp.github.io/kees-privacy-policy/"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          سياسة الخصوصية لتطبيق كيس
+        </a>
+      </div>
+
+      <h2 id="contact">12. التواصل معنا</h2>
+
+      <div class="contact-grid">
+        <div class="contact-item">
+          <span class="contact-label">اسم التطبيق</span>
+          كيس <span class="ltr">KeeS</span>
+        </div>
+
+        <div class="contact-item">
+          <span class="contact-label">البريد الإلكتروني</span>
+          <a href="mailto:emarket854@gmail.com" class="ltr">emarket854@gmail.com</a>
+        </div>
+
+        <div class="contact-item">
+          <span class="contact-label">الجهة المشغلة</span>
+          إدارة تطبيق كيس
+        </div>
+
+        <div class="contact-item">
+          <span class="contact-label">الدولة</span>
+          دولة فلسطين
+        </div>
+      </div>
+
+      <p class="footer">
+        © 2026 كيس <span class="ltr">KeeS</span>. جميع الحقوق محفوظة.
+      </p>
+    </section>
   </main>
 </body>
 </html>
+"""
+
+out = Path("/mnt/data/kees_account_deletion_page.html")
+out.write_text(html, encoding="utf-8")
+print(out)
